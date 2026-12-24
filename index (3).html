@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTOK | UX and research</title>
+<meta name="description" content="OUTOK focuses on UX. We research how people and things get along.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22%23060809%22%20d%3D%22M0%200h20v20H0z%22/%3E%3Cpath%20fill%3D%22%2327c4e8%22%20d%3D%22M2%206h7v3H5v6h6v-4h3v7H2z%22/%3E%3Cpath%20fill%3D%22%2345f08a%22%20d%3D%22M14%202h4v4h-4z%22/%3E%3C/svg%3E">
+<style>
+  /* COLORS: the same ones as the study page. Blue leads, green is only for the traveler. */
+  :root {
+    color-scheme: dark;
+    --page: #060809; --ink: #ffffff; --soft: #a3b1b6; --rule: #243035;
+    --blue: #27c4e8; --green: #45f08a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  h1 { font-size: clamp(38px, 6.4vw, 68px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
+  p { margin: 0; max-width: 54ch; }
+
+  /* TOP */
+  .hero { position: relative; }
+  nav { position: absolute; inset: 0 0 auto; z-index: 1; }
+  nav .wrap { display: flex; justify-content: flex-end; gap: 24px; font-size: 16px; }
+  nav a { min-height: 60px; display: flex; align-items: center; text-decoration: none; color: var(--soft); }
+  nav a:hover { color: var(--blue); }
+  #sign { display: block; width: 100%; height: 390px; }
+  .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 56px; align-items: end; padding-bottom: 72px; }
+  .intro p { color: var(--soft); }
+  #pause { font: inherit; font-size: 14px; min-height: 44px; padding: 0; margin-top: 12px; border: 0; background: none; color: var(--soft); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  #pause:hover { color: var(--blue); }
+
+  /* EXPERIMENT: the big blue block */
+  .study { background: var(--blue); color: #060809; }
+  .study .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  .study p { margin: 16px 0 28px; }
+  .study :focus-visible { outline-color: #060809; }
+  .study svg { display: block; width: 100%; height: auto; }
+  .button { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; background: #060809; color: #fff; font-weight: 600; text-decoration: none; }
+  .button:hover { background: #fff; color: #060809; }
+
+  /* CONTACT */
+  .contact { padding-top: 64px; padding-bottom: 80px; }
+  .contact a { display: inline-block; margin-top: 12px; font-size: clamp(20px, 3vw, 28px); color: var(--blue); overflow-wrap: anywhere; }
+
+  @media (max-width: 720px) {
+    .intro, .study .wrap { grid-template-columns: 1fr; }
+    .intro { padding-bottom: 56px; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a href="#experiments">Experiments</a>
+      <a href="#contact" id="contactLink" hidden>Contact</a>
+    </div>
+  </nav>
+  <canvas id="sign" role="img" aria-label="OUTOK"></canvas>
+  <div class="wrap intro">
+    <h1>Find out what’s not OK.</h1>
+    <div>
+      <p>OUTOK focuses on UX. We get curious, run experiments, and research how people and things get along.</p>
+      <button id="pause" type="button">Pause motion</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- EXPERIMENTS: to add another one later, copy this whole section, change the words and the link, and delete id="experiments" from the copy -->
+  <section class="study" id="experiments">
+    <div class="wrap">
+      <div>
+        <h2>The traveling world</h2>
+        <p>Pick a country, look at ten years of its tourism history, and draw what you think happened next.</p>
+        <a class="button" href="https://ed5e.github.io/worldtravel/">Explore</a>
+      </div>
+      <svg viewBox="0 0 480 260" fill="none" aria-hidden="true">
+        <path d="M200 10h270v220H200z" fill="#060809" opacity=".1"/>
+        <path d="M10 230h460" stroke="#060809" stroke-width="2"/>
+        <path d="M10 196l38-10 38 4 38-22 38-6 38-20" stroke="#060809" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M200 142c50-26 80 6 124-30s70-58 128-66" stroke="#060809" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+        <path d="M190 132h20v20h-20z" fill="#060809"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact" hidden>
+    <h2>Say hello</h2>
+    <a id="email"></a>
+  </section>
+</main>
+
+<script>
+/* ============ 1. SETTINGS: the part you can safely change first ============ */
+const EMAIL = "";                          // your email between the quotes. The contact section appears once it's filled in
+
+const $ = id => document.getElementById(id);
+if (EMAIL) {
+  $("email").textContent = EMAIL; $("email").href = "mailto:" + EMAIL;
+  $("contact").hidden = $("contactLink").hidden = false;
+}
+
+/* ============ 2. THE SIGN: OUTOK built from squares ============
+   Point at it and the squares scatter, then find their way back.
+   The green one leaves the first O, visits somewhere, and comes home. */
+const LETTERS = {
+  O: ["XXXXX", "X...X", "X...X", "X...X", "XXXXX"],
+  U: ["X..X", "X..X", "X..X", "X..X", "XXXX"],
+  T: ["XXXXX", "..X..", "..X..", "..X..", "..X.."],
+  K: ["X..X", "X.X.", "XX..", "X.X.", "X..X"]
+};
+const WORD = "OUTOK";
+const HOPS_PER_SECOND = 9;    // speed of the green square
+const HOME = { c: 4, r: 0 };  // its place: the top right corner of the first O
+
+const canvas = $("sign"), pen = canvas.getContext("2d");
+const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const BLUE = color("--blue"), GREEN = color("--green");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let moving = !calm.matches, loop = 0, lastTime = 0;
+let gap = 40, left = 0, top0 = 0, above = 3, below = 2, side = 0, dotStep = 1;
+let squares = [], glow = new Map(), ripple = null, pointer = null;
+let green = { c: HOME.c, r: HOME.r, nextC: HOME.c, nextR: HOME.r, toC: HOME.c, toR: HOME.r, part: 0, rest: 1.2 };
+
+const xOf = c => left + c * gap, yOf = r => top0 + r * gap;
+
+function setUp() {
+  const width = canvas.clientWidth, content = Math.min(1040, width - 40);
+  gap = content / 26.8;                                // the word is 27 squares wide
+  above = Math.ceil(110 / gap); below = Math.ceil(76 / gap);
+  dotStep = Math.max(1, Math.round(34 / gap));         // fewer dots on small screens
+  left = (width - content) / 2; top0 = above * gap; side = Math.floor(left / gap);
+  const height = (above + 5 + below) * gap, sharp = Math.min(devicePixelRatio || 1, 2);
+  canvas.style.height = height + "px";
+  canvas.width = width * sharp; canvas.height = height * sharp;
+  pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  squares = []; glow.clear(); ripple = null;
+  let start = 0;
+  for (const letter of WORD) {
+    LETTERS[letter].forEach((row, r) => [...row].forEach((mark, i) => {
+      const c = start + i;
+      if (mark === "X" && !(c === HOME.c && r === HOME.r)) squares.push({ c, r, x: 0, y: 0, vx: 0, vy: 0 });
+    }));
+    start += LETTERS[letter][0].length + 1;
+  }
+  green = { c: HOME.c, r: HOME.r, nextC: HOME.c, nextR: HOME.r, toC: HOME.c, toR: HOME.r, part: 0, rest: 1.2 };
+}
+
+const isHome = () => green.c === HOME.c && green.r === HOME.r;
+function chooseTrip() {
+  if (!isHome()) { green.toC = HOME.c; green.toR = HOME.r; return; }
+  const goUp = Math.random() < .5;                     // somewhere above or below the word
+  green.toC = Math.floor(Math.random() * 27);
+  green.toR = goUp ? -1 : 5 + Math.floor(Math.random() * Math.max(1, below - 1));
+}
+function hop() {
+  green.c = green.nextC; green.r = green.nextR;
+  glow.set(green.c + "," + green.r, 1);
+  if (green.c === green.toC && green.r === green.toR) {
+    ripple = { c: green.c, r: green.r, age: 0 };
+    green.rest = isHome() ? 2.6 : .9;
+  } else if (green.r !== green.toR && (green.r >= 0 && green.r < 5 || green.c === green.toC)) green.nextR += Math.sign(green.toR - green.r);
+  else if (green.c !== green.toC) green.nextC += Math.sign(green.toC - green.c);
+}
+
+function step(seconds) {
+  if (green.rest > 0) { green.rest -= seconds; if (green.rest <= 0) { chooseTrip(); green.part = 1; } }
+  else green.part += seconds * HOPS_PER_SECOND;
+  if (green.rest <= 0 && green.part >= 1) { green.part = 0; hop(); }
+  for (const [key, heat] of glow) heat < .02 ? glow.delete(key) : glow.set(key, heat * Math.exp(-seconds * 1.6));
+  if (ripple && (ripple.age += seconds) > 1.2) ripple = null;
+
+  const reach = Math.max(60, gap * 2.6);
+  for (const s of squares) {
+    if (pointer) {
+      const dx = xOf(s.c) + s.x + gap * .4 - pointer.x, dy = yOf(s.r) + s.y + gap * .4 - pointer.y;
+      const away = Math.hypot(dx, dy) || 1;
+      if (away < reach) { const push = (1 - away / reach) * gap * 130 * seconds; s.vx += dx / away * push; s.vy += dy / away * push; }
+    }
+    s.vx += (-70 * s.x - 9 * s.vx) * seconds; s.vy += (-70 * s.y - 9 * s.vy) * seconds;   // a spring pulls it home
+    s.x += s.vx * seconds; s.y += s.vy * seconds;
+  }
+}
+
+function box(c, r, size, fill, alpha = 1, dx = 0, dy = 0) {       // size 1 = a full square
+  const wide = gap * .8 * size, pad = (gap * .8 - wide) / 2;
+  pen.globalAlpha = alpha; pen.fillStyle = fill;
+  pen.fillRect(xOf(c) + pad + dx, yOf(r) + pad + dy, wide, wide);
+}
+function draw() {
+  pen.clearRect(0, 0, canvas.width, canvas.height);
+  const taken = new Set(squares.map(s => s.c + "," + s.r));
+  const small = Math.min(.5, 3 / (gap * .8));
+  for (let r = -above; r < 5 + below; r++) for (let c = -side - 1; c < 28 + side; c++) {
+    if (yOf(r) < 56 || taken.has(c + "," + r)) continue;          // leaves room for the menu
+    let heat = glow.get(c + "," + r) || 0;
+    if (ripple) {
+      const off = Math.abs(Math.hypot(c - ripple.c, r - ripple.r) * gap - ripple.age * 150) / 34;
+      if (off < 1) heat = Math.max(heat, (1 - off) * (1 - ripple.age / 1.2) * .7);
+    }
+    const onGrid = c % dotStep === 0 && r % dotStep === 0;
+    if (onGrid || heat > .05) box(c, r, (onGrid ? small : 0) + heat * .55, BLUE, .32 + heat * .6);
+  }
+  for (const s of squares) box(s.c, s.r, 1, BLUE, 1, s.x, s.y);
+  if (!moving && calm.matches) { box(HOME.c, HOME.r, 1, GREEN, 1, gap * .8, -gap * .8); return; }
+  const ease = green.part * green.part * (3 - 2 * green.part);
+  box(green.c + (green.nextC - green.c) * ease, green.r + (green.nextR - green.r) * ease, 1, GREEN);
+}
+
+function frame(time) {
+  if (!moving) return;
+  if (scrollY < canvas.clientHeight) { step(Math.min(.033, (time - lastTime) / 1000)); draw(); }   // rests when out of sight
+  lastTime = time;
+  loop = requestAnimationFrame(frame);
+}
+function showMotion() {
+  $("pause").textContent = moving ? "Pause motion" : "Play motion";
+  cancelAnimationFrame(loop);
+  if (moving) { lastTime = performance.now(); loop = requestAnimationFrame(frame); } else draw();
+}
+$("pause").onclick = () => { moving = !moving; showMotion(); };
+calm.addEventListener("change", () => { moving = !calm.matches; showMotion(); });
+const follow = e => { const b = canvas.getBoundingClientRect(); pointer = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+canvas.addEventListener("pointermove", follow);
+canvas.addEventListener("pointerdown", follow);
+for (const end of ["pointerleave", "pointercancel"]) canvas.addEventListener(end, () => { pointer = null; });
+let lastWidth = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; setUp(); draw(); } });
+setUp();
+showMotion();
+</script>
+</body>
+</html>
